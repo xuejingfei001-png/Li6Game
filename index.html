@@ -2,33 +2,112 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Li6Game · 车机游戏大厅</title>
   <style>
     * { box-sizing: border-box; }
+    html, body { height: 100%; }
     body {
       margin: 0;
-      padding: clamp(20px, 5vw, 64px);
+      min-height: 100dvh;
+      padding: clamp(20px, 3.2vh, 48px) clamp(24px, 3.5vw, 72px);
       color: #e9f4f5;
-      background: #10232a;
+      background:
+        radial-gradient(1200px 600px at 80% 0%, #1c4a58 0%, transparent 60%),
+        #10232a;
       font-family: system-ui, sans-serif;
     }
-    main { max-width: 1000px; margin: auto; }
-    h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 56px); }
-    p { font-size: 20px; }
-    button {
-      min-height: 64px;
-      padding: 12px 30px;
-      border: 0;
-      border-radius: 12px;
+    main {
+      min-height: calc(100dvh - clamp(40px, 6.4vh, 96px));
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+      grid-template-rows: auto 1fr auto;
+      gap: clamp(16px, 2.4vh, 32px) clamp(20px, 2.4vw, 40px);
+    }
+    header { grid-column: 1 / -1; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(36px, 4.6vw, 72px);
+      letter-spacing: 1px;
+    }
+    .lead {
+      margin: 0;
+      color: #b7d0d4;
+      font-size: clamp(18px, 1.6vw, 28px);
+    }
+    .game {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      padding: clamp(24px, 3.5vh, 48px);
+      border: 1px solid #65b8c5;
+      border-radius: 28px;
+      background: linear-gradient(120deg, #173b56, #14233c);
+      color: #e9f4f5;
+      text-decoration: none;
+    }
+    .game span {
+      color: #7de2cd;
+      font-size: clamp(14px, 1.1vw, 18px);
+      letter-spacing: 3px;
+    }
+    .game h2 {
+      margin: 12px 0;
+      font-size: clamp(36px, 4vw, 64px);
+    }
+    .game p {
+      margin: 0 0 28px;
+      max-width: 28em;
+      color: #c5dce4;
+      font-size: clamp(18px, 1.5vw, 26px);
+      line-height: 1.55;
+    }
+    .game strong {
+      align-self: flex-start;
+      display: inline-block;
+      min-height: 68px;
+      padding: 16px 32px;
+      border-radius: 14px;
       background: #7de2cd;
       color: #10232a;
-      font: bold 22px system-ui, sans-serif;
+      font-size: clamp(20px, 1.5vw, 26px);
+      line-height: 36px;
+    }
+    .test {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: clamp(20px, 2.6vh, 36px);
+      border: 1px solid #3d6770;
+      border-radius: 28px;
+      background: #16323a;
+    }
+    .test h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 2.2vw, 36px);
+    }
+    .test p {
+      margin: 0 0 16px;
+      color: #c5dce4;
+      font-size: clamp(16px, 1.3vw, 22px);
+      line-height: 1.5;
+    }
+    button {
+      min-height: 68px;
+      padding: 12px 30px;
+      border: 0;
+      border-radius: 14px;
+      background: #7de2cd;
+      color: #10232a;
+      font: bold clamp(20px, 1.5vw, 26px) system-ui, sans-serif;
+      touch-action: manipulation;
     }
     #pad {
       position: relative;
-      height: clamp(140px, 35vh, 280px);
-      margin-top: 20px;
+      flex: 1;
+      min-height: 180px;
+      margin-top: 8px;
       border: 2px solid #658a92;
       border-radius: 18px;
       background: #1b3942;
@@ -38,29 +117,43 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 50px;
-      height: 50px;
+      width: 64px;
+      height: 64px;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: #7de2cd;
       pointer-events: none;
     }
+    #status {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: #9fbfc4;
+      font-size: clamp(16px, 1.2vw, 20px);
+    }
+    @media (max-width: 980px), (orientation: portrait) {
+      main { grid-template-columns: 1fr; }
+      #pad { min-height: 220px; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Li6Game 游戏大厅</h1>
-    <p>停车后的轻松时刻 · 为横屏触控设计</p>
-    <a href="games/thunder-strike/" style="display:block;margin:28px 0;padding:30px;border:1px solid #65b8c5;border-radius:22px;background:linear-gradient(120deg,#173b56,#14233c);color:#e9f4f5;text-decoration:none">
-      <span style="color:#7de2cd;font-size:14px;letter-spacing:3px">新游戏 / ARCADE</span>
-      <h2 style="font-size:36px;margin:10px 0">✦ 雷霆空战</h2>
+    <header>
+      <h1>Li6Game 游戏大厅</h1>
+      <p class="lead">停车后的轻松时刻 · 适配理想 i6 前舱大横屏</p>
+    </header>
+    <a class="game" href="games/thunder-strike/">
+      <span>新游戏 / ARCADE</span>
+      <h2>✦ 雷霆空战</h2>
       <p>驾驶战机突破防线，迎击旗舰。拖动操控、自动射击，电磁脉冲助你突围。</p>
-      <strong style="display:inline-block;background:#7de2cd;color:#10232a;padding:16px 28px;border-radius:12px;font-size:20px">开始出击 →</strong>
+      <strong>开始出击 →</strong>
     </a>
-    <h2>车机触屏测试</h2>
-    <p>停车后，点一下按钮，再在下方区域拖动，观察圆点是否跟手。</p>
-    <button type="button" id="tap">测试点按</button>
-    <div id="pad" aria-label="拖动测试区域"><div id="dot"></div></div>
+    <section class="test">
+      <h2>车机触屏测试</h2>
+      <p>停车后，点一下按钮，再在下方区域拖动，观察圆点是否跟手。</p>
+      <button type="button" id="tap">测试点按</button>
+      <div id="pad" aria-label="拖动测试区域"><div id="dot"></div></div>
+    </section>
     <p id="status" role="status">网页已加载</p>
   </main>
   <script>
@@ -78,8 +171,9 @@
 
     function moveDot(event) {
       const bounds = pad.getBoundingClientRect();
-      const x = Math.max(25, Math.min(event.clientX - bounds.left, bounds.width - 25));
-      const y = Math.max(25, Math.min(event.clientY - bounds.top, bounds.height - 25));
+      const radius = dot.offsetWidth / 2 || 32;
+      const x = Math.max(radius, Math.min(event.clientX - bounds.left, bounds.width - radius));
+      const y = Math.max(radius, Math.min(event.clientY - bounds.top, bounds.height - radius));
       dot.style.left = x + 'px';
       dot.style.top = y + 'px';
     }
