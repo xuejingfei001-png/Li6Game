@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>云端赛道 · Li6Game</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #0b1c28;
+    color: #eef7fb;
+    font-family: system-ui, sans-serif;
+    overflow: hidden;
+  }
+  button, a { touch-action: manipulation; }
+  button {
+    border: 1px solid #6aa0b4;
+    border-radius: 16px;
+    background: #173446;
+    color: #eef7fb;
+    font: 700 clamp(20px, 1.6vw, 28px) system-ui;
+    padding: 14px 28px;
+    min-height: 68px;
+    min-width: 132px;
+    cursor: pointer;
+  }
+  button:active { transform: scale(.97); }
+  button:focus-visible, a:focus-visible { outline: 3px solid #ffe08a; }
+  header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 32px);
+    padding: max(12px, env(safe-area-inset-top)) clamp(18px, 2.2vw, 40px) 12px;
+    background: linear-gradient(#0b1c28ee, #0b1c2800);
+    pointer-events: none;
+  }
+  header > * { pointer-events: auto; }
+  a {
+    color: #c5deea;
+    text-decoration: none;
+    font-size: clamp(18px, 1.4vw, 24px);
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+  }
+  .brand {
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: clamp(22px, 1.8vw, 32px);
+  }
+  .stats {
+    display: flex;
+    gap: clamp(18px, 2.4vw, 42px);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats small {
+    display: block;
+    color: #b7d3e0;
+    font-size: clamp(13px, 1vw, 16px);
+    letter-spacing: 2px;
+  }
+  .stats strong { font-size: clamp(26px, 2.2vw, 40px); }
+  #stars { color: #ffe08a; }
+  #lives { color: #ffb4a8; }
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100dvh;
+    touch-action: none;
+  }
+  #overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #07141cb8;
+    backdrop-filter: blur(8px);
+  }
+  #overlay.hidden { display: none; }
+  .panel {
+    width: min(860px, calc(100vw - 48px));
+    margin: 24px;
+    padding: clamp(28px, 4vh, 48px) clamp(28px, 3.5vw, 56px);
+    border: 1px solid #6aa0b4;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #17384cf2, #0d2230f2);
+    box-shadow: 0 30px 100px #0008;
+  }
+  .eyebrow {
+    color: #9be7f2;
+    letter-spacing: 5px;
+    font-size: clamp(13px, 1vw, 16px);
+  }
+  .panel h1 {
+    font-size: clamp(40px, 5vw, 72px);
+    letter-spacing: 6px;
+    margin: 12px 0;
+  }
+  .panel p {
+    color: #d5e8f0;
+    line-height: 1.7;
+    font-size: clamp(18px, 1.5vw, 26px);
+    margin: 12px 0 24px;
+  }
+  .primary {
+    background: #9be7f2;
+    color: #0b1c28;
+    border: 0;
+    min-width: 240px;
+    min-height: 76px;
+  }
+  .panel footer {
+    font-size: clamp(14px, 1.1vw, 18px);
+    color: #9bb8c4;
+    margin-top: 20px;
+  }
+  .hint {
+    position: absolute;
+    left: clamp(18px, 2.2vw, 40px);
+    bottom: max(18px, env(safe-area-inset-bottom));
+    z-index: 2;
+    margin: 0;
+    color: #c5deea;
+    font-size: clamp(15px, 1.2vw, 20px);
+    line-height: 1.45;
+    pointer-events: none;
+  }
+  #notice {
+    position: absolute;
+    top: clamp(88px, 12vh, 140px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffe08a;
+    font-size: clamp(22px, 2vw, 34px);
+    font-weight: 800;
+    pointer-events: none;
+    text-align: center;
+    width: min(90vw, 900px);
+  }
+  #rotate {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background: #0b1c28f2;
+    text-align: center;
+    font-size: clamp(22px, 4vw, 32px);
+    line-height: 1.6;
+  }
+  @media (orientation: portrait) and (max-width: 900px) {
+    #rotate { display: flex; }
+  }
+  @media (max-height: 620px) {
+    .panel { padding: 20px 28px; }
+    .panel h1 { font-size: 40px; margin: 8px 0; }
+    .panel p { font-size: 17px; margin: 8px 0 14px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="云端赛道，拖动换道"></canvas>
+<header>
+  <a href="../../index.html">‹ 游戏大厅</a>
+  <span class="brand">云端赛道</span>
+  <div class="stats">
+    <div><small>得分</small><strong id="score">0</strong></div>
+    <div><small>星星</small><strong id="stars">0</strong></div>
+    <div><small>生命</small><strong id="lives">3</strong></div>
+  </div>
+  <button id="pause" aria-label="暂停游戏">暂停</button>
+</header>
+<div id="notice" role="status"></div>
+<p class="hint">按住屏幕左右拖动，赛车会跟着手指换道<br>收集星星加分 · 碰到路障会扣生命 · 键盘 A / D 或方向键</p>
+<div id="overlay">
+  <section class="panel">
+    <span class="eyebrow">LI6 CLOUD TRACK / 03</span>
+    <h1 id="title">云端赛道</h1>
+    <p id="description">开着赛车在宽阔的横向赛道上前进。<br>按住屏幕左右拖动，收集星星，绕开路障。生命用完就结束。</p>
+    <button class="primary" id="start">开始出发</button>
+    <footer id="record">仅限停车时游玩 · 适配理想 i6 前排中控大横屏</footer>
+  </section>
+</div>
+<div id="rotate">请把屏幕横过来。<br>这款游戏按理想 i6 前排中控大横屏设计，仅限停车时游玩。</div>
+<script src="game.js"></script>
+</body>
+</html>
