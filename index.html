@@ -35,17 +35,27 @@
       color: #b7d0d4;
       font-size: clamp(18px, 1.6vw, 28px);
     }
+    .games {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: clamp(14px, 2vh, 24px);
+      min-height: 0;
+    }
     .game {
       display: flex;
       flex-direction: column;
       justify-content: center;
       min-height: 0;
-      padding: clamp(24px, 3.5vh, 48px);
+      padding: clamp(18px, 2.4vh, 32px) clamp(20px, 2.2vw, 36px);
       border: 1px solid #65b8c5;
       border-radius: 28px;
       background: linear-gradient(120deg, #173b56, #14233c);
       color: #e9f4f5;
       text-decoration: none;
+    }
+    .game.tank {
+      border-color: #8fbf63;
+      background: linear-gradient(120deg, #24381c, #1a2a16);
     }
     .game span {
       color: #7de2cd;
@@ -53,11 +63,11 @@
       letter-spacing: 3px;
     }
     .game h2 {
-      margin: 12px 0;
-      font-size: clamp(36px, 4vw, 64px);
+      margin: 8px 0;
+      font-size: clamp(30px, 3.2vw, 52px);
     }
     .game p {
-      margin: 0 0 28px;
+      margin: 0 0 16px;
       max-width: 28em;
       color: #c5dce4;
       font-size: clamp(18px, 1.5vw, 26px);
@@ -130,8 +140,24 @@
       color: #9fbfc4;
       font-size: clamp(16px, 1.2vw, 20px);
     }
+    @media (max-height: 820px) and (orientation: landscape) {
+      body { padding: 16px 28px; }
+      main { min-height: calc(100dvh - 32px); gap: 12px 20px; }
+      h1 { font-size: 40px; margin-bottom: 4px; }
+      .lead { font-size: 18px; }
+      .games { gap: 12px; }
+      .game { padding: 14px 22px; border-radius: 22px; }
+      .game h2 { font-size: 32px; margin: 4px 0; }
+      .game p { font-size: 17px; margin-bottom: 10px; line-height: 1.35; }
+      .game strong, button { min-height: 52px; padding: 8px 22px; font-size: 20px; line-height: 32px; }
+      .test { padding: 16px 20px; }
+      .test h2 { font-size: 26px; }
+      .test p { font-size: 16px; margin-bottom: 10px; }
+      #pad { min-height: 120px; }
+    }
     @media (max-width: 980px), (orientation: portrait) {
       main { grid-template-columns: 1fr; }
+      .games { grid-template-rows: auto; }
       #pad { min-height: 220px; }
     }
   </style>
@@ -142,12 +168,20 @@
       <h1>Li6Game 游戏大厅</h1>
       <p class="lead">停车后的轻松时刻 · 适配理想 i6 前舱大横屏</p>
     </header>
-    <a class="game" href="games/thunder-strike/">
-      <span>新游戏 / ARCADE</span>
-      <h2>✦ 雷霆空战</h2>
-      <p>驾驶战机突破防线，迎击旗舰。拖动操控、自动射击，电磁脉冲助你突围。</p>
-      <strong>开始出击 →</strong>
-    </a>
+    <div class="games">
+      <a class="game tank" href="games/tank-gems/">
+        <span>新游戏 / TANK</span>
+        <h2>◆ 坦克宝石</h2>
+        <p>开着坦克收集宝石。按住屏幕拖动，绕开石头和巡逻坦克。</p>
+        <strong>开始收集 →</strong>
+      </a>
+      <a class="game" href="games/thunder-strike/">
+        <span>空战 / ARCADE</span>
+        <h2>✦ 雷霆空战</h2>
+        <p>驾驶战机突破防线，迎击旗舰。拖动操控、自动射击，电磁脉冲助你突围。</p>
+        <strong>开始出击 →</strong>
+      </a>
+    </div>
     <section class="test">
       <h2>车机触屏测试</h2>
       <p>停车后，点一下按钮，再在下方区域拖动，观察圆点是否跟手。</p>
